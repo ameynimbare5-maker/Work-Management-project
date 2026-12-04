@@ -1,11 +1,16 @@
 
 import { useState } from "react";
- const Login = () => {
+ const Login = ({handleLogin}) => {
+
+  
+
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     const submitHandler=(e)=>{
-        e.preventDefault();
-        console.log("Form Submitted");
+        handleLogin(email,password)
+        e.preventDefault()
+       setEmail("")
+       setPassword("")
     }
 
   return (
